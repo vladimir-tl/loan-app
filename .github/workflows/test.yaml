@@ -1,26 +1,27 @@
-name: Test
+name: Playwright Tests
+
 on:
-  workflow_dispatch:
-  pull_request:
-    branches:
-      - main
+  push:
+    branches: [ main, HW20 ]
 
 jobs:
-  build-and-deploy:
+  test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: v24.13.1
+
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Run application locally
-        run: |
-          npm start & 
-
-      - name: Install Playwright Browsers
+      - name: Install Playwright
         run: npx playwright install --with-deps
 
-      - name: Run Playwright tests
+      - name: Run tests
         run: npx playwright test
