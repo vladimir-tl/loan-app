@@ -11,7 +11,7 @@ test("monthly payment calculation with incorrect amount and period", async ({pag
   await calculatePage.applyForLoanBut();
   await calculatePage.applyNow();
 });
-test("Error calculate with incorrect amount ", async ({ page}) => {
+test('Error calculate with incorrect amount', async ({ page}) => {
   const calculatePage = new CalculatePage(page);
   await calculatePage.open();
   await calculatePage.checkInnerComponents();
